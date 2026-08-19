@@ -19,6 +19,7 @@ contract BulwarkVault is ERC4626 {
 
     address public riskOracle;
     bool private _riskOracleSet;
+    bool private _bootstrapped;
 
     modifier onlyRiskOracle() {
         require(msg.sender == riskOracle, "not oracle");
@@ -37,6 +38,20 @@ contract BulwarkVault is ERC4626 {
         require(!_riskOracleSet, "oracle already set");
         _riskOracleSet = true;
         riskOracle = oracle_;
+    }
+
+    /// @notice One-time demo bootstrap: mint the risky exposure + stable reserve
+    ///         into the vault and mint matching shares to the caller, so the
+    ///         vault's initial "risk-on" state is properly backed
+    ///         (totalAssets() == totalSupply()). Production would fund the vault
+    ///         through real deposits instead of minting tokens 1:1.
+    function bootstrap(uint256 riskyAmount, uint256 assetAmount) external {
+        require(!_bootstrapped, "already bootstrapped");
+        _bootstrapped = true;
+
+        MockERC20(address(riskyToken)).mint(address(this), riskyAmount);
+        MockERC20(asset()).mint(address(this), assetAmount);
+        _mint(msg.sender, riskyAmount + assetAmount);
     }
 
     /// @dev Synthetic 1:1 pricing: total assets = stable balance + risky balance.
