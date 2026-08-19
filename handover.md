@@ -19,6 +19,7 @@ AI risk-keeper for tokenized RWA: deposit → live AI risk score (real Fed data)
 | Agent/deployer | `0x85c608458052C70755D7b349619743bBdfafd1A5` (AGENT_KEY) |
 
 - De-risk tx (proof of loop): https://scan.bohr.life/tx/0x89d811a449ea5416d3262339bf3a872a02555a7536a6da35cc301288d14755da
+- All 4 contracts **verified** on Blockscout (source + ABI public). Verify command: `forge verify-contract --chain 968 --verifier blockscout --verifier-url "https://scan.bohr.life/api/" ...` — reuse for mainnet with `--chain 677` + `https://scan.botchain.ai/api/`.
 - Vault on explorer: https://scan.bohr.life/address/0x676218f6a111a90c7c2d419be7d1bbfd49780c6d
 
 ## Next steps (next session, in order)

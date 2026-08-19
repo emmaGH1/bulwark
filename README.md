@@ -50,6 +50,8 @@ Hysteresis: **de-risk ≥ 70**, **re-risk < 50**, 24h cooldown (skipped on the f
 
 De-risk proof tx: https://scan.bohr.life/tx/0x89d811a449ea5416d3262339bf3a872a02555a7536a6da35cc301288d14755da
 
+All 4 contracts **verified** on Blockscout (source + ABI public).
+
 ### Mainnet (chain 677 — https://scan.botchain.ai)
 
 _TBD — deploying._
