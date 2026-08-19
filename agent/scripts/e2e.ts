@@ -76,7 +76,11 @@ async function main(): Promise<void> {
       functionName: "mint",
       args: [d.account.address, DEPOSIT],
     });
-    await d.publicClient.waitForTransactionReceipt({ hash: mintHash });
+    await d.publicClient.waitForTransactionReceipt({
+      hash: mintHash,
+      timeout: 180_000,
+      pollingInterval: 2_000,
+    });
 
     const approveHash = await d.walletClient.writeContract({
       address: d.asset,
@@ -84,7 +88,11 @@ async function main(): Promise<void> {
       functionName: "approve",
       args: [d.vault, DEPOSIT],
     });
-    await d.publicClient.waitForTransactionReceipt({ hash: approveHash });
+    await d.publicClient.waitForTransactionReceipt({
+      hash: approveHash,
+      timeout: 180_000,
+      pollingInterval: 2_000,
+    });
 
     const depositHash = await d.walletClient.writeContract({
       address: d.vault,
@@ -92,7 +100,11 @@ async function main(): Promise<void> {
       functionName: "deposit",
       args: [DEPOSIT, d.account.address],
     });
-    await d.publicClient.waitForTransactionReceipt({ hash: depositHash });
+    await d.publicClient.waitForTransactionReceipt({
+      hash: depositHash,
+      timeout: 180_000,
+      pollingInterval: 2_000,
+    });
     console.log(`deposited ${DEPOSIT} BUSD into vault`);
 
     const cfg = {

@@ -72,7 +72,11 @@ export async function submitScore(cfg: AgentConfig, result: ScoreResult): Promis
     functionName: "updateScore",
     args: [{ score: result.score, timestamp, evidenceHash, nonce }, ZERO_BLOB, signature],
   });
-  const receipt = await publicClient.waitForTransactionReceipt({ hash });
+  const receipt = await publicClient.waitForTransactionReceipt({
+    hash,
+    timeout: 180_000,
+    pollingInterval: 2_000,
+  });
 
   return { txHash: receipt.transactionHash, score: result.score, evidenceHash, evidence, nonce };
 }
