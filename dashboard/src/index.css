@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #090c10;
+  color: #e8eef6;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gauge-track {
+  fill: none;
+  stroke: #1f2a38;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.gauge-band-green {
+  fill: none;
+  stroke: #10b981;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.gauge-band-amber {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.gauge-band-red {
+  fill: none;
+  stroke: #ef4444;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.gauge-needle {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 100px 100px;
+}
+
+/* Restrained table motion */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
