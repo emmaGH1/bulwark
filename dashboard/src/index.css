@@ -2,62 +2,146 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
-}
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 40 12% 92%;
 
-body {
-  background-color: #090c10;
-  color: #e8eef6;
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+    --card: 0 0% 8%;
+    --card-foreground: 40 12% 92%;
 
-.gauge-track {
-  fill: none;
-  stroke: #1f2a38;
-  stroke-width: 12;
-  stroke-linecap: round;
-}
+    --popover: 0 0% 8%;
+    --popover-foreground: 40 12% 92%;
 
-.gauge-band-green {
-  fill: none;
-  stroke: #10b981;
-  stroke-width: 12;
-  stroke-linecap: round;
-}
+    --primary: 40 12% 94%;
+    --primary-foreground: 0 0% 6%;
 
-.gauge-band-amber {
-  fill: none;
-  stroke: #f59e0b;
-  stroke-width: 12;
-  stroke-linecap: round;
-}
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 12% 92%;
 
-.gauge-band-red {
-  fill: none;
-  stroke: #ef4444;
-  stroke-width: 12;
-  stroke-linecap: round;
-}
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 58%;
 
-.gauge-needle {
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-origin: 100px 100px;
-}
+    --accent: 0 0% 16%;
+    --accent-foreground: 40 12% 92%;
 
-/* Restrained table motion */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 70%;
+
+    --radius: 0.35rem;
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.35s ease-out forwards;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-white/20 selection:text-white;
+    background-color: #0a0a09;
+    min-height: 100vh;
+  }
+}
+
+::-webkit-scrollbar {
+  height: 6px;
+}
+
+::-webkit-scrollbar-track { background: #0a0a09; }
+
+::-webkit-scrollbar-thumb {
+  background: #30302d;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4a45;
+}
+
+.hero-ether {
+  background:
+    radial-gradient(ellipse at 25% 45%, rgba(255, 255, 255, 0.42), transparent 34%),
+    radial-gradient(ellipse at 70% 35%, rgba(170, 170, 165, 0.34), transparent 32%),
+    radial-gradient(ellipse at 55% 80%, rgba(95, 95, 90, 0.5), transparent 42%),
+    #151514;
+  filter: blur(0.2px);
+  opacity: 0.95;
+}
+
+.hero-ether::after {
+  content: '';
+  position: absolute;
+  inset: 12% 7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.34), transparent 62%);
+  filter: blur(28px);
+}
+
+.risk-trend {
+  animation: risk-trend-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes risk-trend-drift {
+  from { stroke-dashoffset: 0; opacity: 0.42; }
+  to { stroke-dashoffset: -28; opacity: 0.62; }
+}
+
+.logo-wordmark {
+  position: relative;
+  display: block;
+  width: 6.25rem;
+  height: 2.8rem;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.logo-wordmark img {
+  position: absolute;
+  top: -1.7rem;
+  left: 0;
+  width: 6.25rem;
+  height: 6.25rem;
+  max-width: none;
+  mix-blend-mode: screen;
+}
+
+.logo-wordmark-footer {
+  width: 8.25rem;
+  height: 3.8rem;
+}
+
+.logo-wordmark-footer img {
+  top: -2.25rem;
+  width: 8.25rem;
+  height: 8.25rem;
+  mix-blend-mode: screen;
+}
+
+.scroll-fade {
+  scroll-margin-top: 2rem;
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-fade {
+    animation: section-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 24%;
+  }
+}
+
+@keyframes section-reveal {
+  from { opacity: 0.9; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
