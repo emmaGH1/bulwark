@@ -8,7 +8,7 @@ import { deployAll } from "../src/contracts";
 
 async function main(): Promise<void> {
   const rpcUrl = process.env.RPC_URL ?? "http://127.0.0.1:8545";
-  const agentKey = (process.env.AGENT_KEY ?? process.env.DEPLOYER_KEY) as Hex | undefined;
+  const agentKey = (process.env.AGENT_KEY ?? process.env.DEPLOYER_KEY ?? process.env.PRIVATE_KEY) as Hex | undefined;
   if (!agentKey) throw new Error("missing AGENT_KEY (see .env.example)");
   const chainId = Number(process.env.CHAIN_ID ?? "31337");
 
