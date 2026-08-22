@@ -54,7 +54,15 @@ All 4 contracts **verified** on Blockscout (source + ABI public).
 
 ### Mainnet (chain 677 — https://scan.botchain.ai)
 
-_TBD — deploying._
+| Contract | Address |
+|---|---|
+| BUSD (asset) | `0xea106fd7d50964f218b757c2491ee77bf62ef8cc` |
+| TBOND (risky) | `0xd92eee550f2a2376be21af7619bbcf4ad119bbf0` |
+| Vault (bVLT) | `0x8be25fb933ee8488e729ec2e8aafa88312f4c2c1` |
+| Oracle | `0x994825af420c0891acac2dc6418c84b1497f66c5` |
+
+- Bootstrap tx: https://scan.botchain.ai/tx/0x6d06398e0f52ce4e136b0947ac646cb5ebedb47a41f5829c1be46437e072ebbe
+- De-risk proof tx: https://scan.botchain.ai/tx/0x50dfe16b2d08b96861fed1029fb14995feaac2027baf449d90290b1ac6e27665
 
 ## Try it
 

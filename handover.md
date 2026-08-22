@@ -5,9 +5,23 @@ AI risk-keeper for tokenized RWA: deposit → live AI risk score (real Fed data)
 
 ## Status (this session)
 - **Contracts** — DONE. 18/18 Foundry tests green (hysteresis, cooldown, replay/stale guards, bootstrap).
-- **Off-chain agent** — DONE. anvil e2e PASS + **testnet loop verified on-chain** (clean bootstrap → de-risk).
-- **Dashboard** — SCAFFOLD built (Vite + React + wagmi, both chains). Design pending user inspo discussion.
-- **Testnet** — DEPLOYED, full loop run (v2, with bootstrap fix).
+- **Off-chain agent** — DONE. anvil e2e PASS + **testnet loop verified on-chain** + **mainnet loop verified on-chain**.
+- **Dashboard** — SCAFFOLD built & running locally on Vite (ready for total UI/website revamp session).
+- **Testnet (968)** — DEPLOYED, verified, full loop executed.
+- **Mainnet (677)** — DEPLOYED, bootstrapped, full de-risk loop executed and verified on-chain.
+
+## Mainnet deployment (chain 677, explorer https://scan.botchain.ai)
+| Contract | Address |
+|---|---|
+| BUSD (asset) | `0xea106fd7d50964f218b757c2491ee77bf62ef8cc` (Verified) |
+| TBOND (risky) | `0xd92eee550f2a2376be21af7619bbcf4ad119bbf0` (Verified) |
+| Vault (bVLT) | `0x8be25fb933ee8488e729ec2e8aafa88312f4c2c1` |
+| Oracle | `0x994825af420c0891acac2dc6418c84b1497f66c5` |
+| Agent/deployer | `0x85c608458052C70755D7b349619743bBdfafd1A5` (AGENT_KEY) |
+
+- Bootstrap tx: https://scan.botchain.ai/tx/0x6d06398e0f52ce4e136b0947ac646cb5ebedb47a41f5829c1be46437e072ebbe
+- De-risk tx (proof of loop): https://scan.botchain.ai/tx/0x50dfe16b2d08b96861fed1029fb14995feaac2027baf449d90290b1ac6e27665
+- Vault on explorer: https://scan.botchain.ai/address/0x8be25fb933ee8488e729ec2e8aafa88312f4c2c1
 
 ## Testnet deployment (chain 968, explorer https://scan.bohr.life)
 | Contract | Address |
@@ -19,16 +33,13 @@ AI risk-keeper for tokenized RWA: deposit → live AI risk score (real Fed data)
 | Agent/deployer | `0x85c608458052C70755D7b349619743bBdfafd1A5` (AGENT_KEY) |
 
 - De-risk tx (proof of loop): https://scan.bohr.life/tx/0x89d811a449ea5416d3262339bf3a872a02555a7536a6da35cc301288d14755da
-- All 4 contracts **verified** on Blockscout (source + ABI public). Verify command: `forge verify-contract --chain 968 --verifier blockscout --verifier-url "https://scan.bohr.life/api/" ...` — reuse for mainnet with `--chain 677` + `https://scan.botchain.ai/api/`.
-- Vault on explorer: https://scan.bohr.life/address/0x676218f6a111a90c7c2d419be7d1bbfd49780c6d
+- All 4 testnet contracts verified on Blockscout.
 
-## Next steps (next session, in order)
-1. **Frontend** — discuss design/inspo with user → `@designer` implements.
-2. **Mainnet deploy** (chain 677) + verify on scan.botchain.ai — **HARD checkpoint, end of Day 2**. ⚠️ BLOCKED: mainnet deployer has 0 BOT — fund via bridge.botchain.ai / dex.botchain.ai, or via the 1 BOT gas-support application.
-3. Wire dashboard to real addresses + deploy to Vercel (public demo URL).
-4. Demo seeding + rehearsals.
-5. 3-min demo video.
-6. README (addresses + test counts + "try in 60s") + submit **~18:00 UTC+8 Aug 22**.
+## Next steps (in order)
+1. **Frontend / Website Revamp Session** — complete overhaul of UI, dashboard, landing sections, wallet interactions, and design.
+2. Deploy revamped dashboard to Vercel (public URL).
+3. 3-min demo video recording & rehearsal.
+4. Final README updates + hackathon submission before 23:59 UTC+8.
 7. Optional: Slither, blob+IPFS evidence (Pinata), gasless paymaster (MegaFuel or relayer).
 
 ## Key decisions & gotchas

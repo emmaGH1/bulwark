@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "agent": "tsx src/index.ts",
-    "deploy": "tsx scripts/deploy.ts",
+    "agent": "tsx --env-file=.env src/index.ts",
+    "deploy": "tsx --env-file=.env scripts/deploy.ts",
     "e2e": "tsx scripts/e2e.ts"
   },
   "dependencies": {
